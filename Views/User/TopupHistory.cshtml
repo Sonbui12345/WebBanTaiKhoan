@@ -1,0 +1,108 @@
+@model IEnumerable<WebBanAcc.Models.TopupRequest>
+@{
+    ViewData["Title"] = "Lịch sử nạp game";
+}
+
+<div class="profile-page-wrapper">
+    <div class="container py-5">
+        <div class="row">
+            <!-- Sidebar (Tái sử dụng từ Profile) -->
+            <div class="col-lg-3">
+                <div class="profile-sidebar">
+                    <a href="/User/Profile" class="sidebar-item">
+                        <i class="ph-fill ph-user-circle"></i>
+                        <div>
+                            <strong>Thông tin tài khoản</strong>
+                            <p>Quản lý thông tin cá nhân</p>
+                        </div>
+                    </a>
+                    <a href="/User/TopupHistory" class="sidebar-item active">
+                        <i class="ph-fill ph-game-controller"></i>
+                        <div>
+                            <strong>Lịch sử nạp game</strong>
+                            <p>Theo dõi tiến độ đơn nạp</p>
+                        </div>
+                    </a>
+                    <a href="#" class="sidebar-item">
+                        <i class="ph-fill ph-shopping-bag"></i>
+                        <div>
+                            <strong>Lịch sử đơn hàng</strong>
+                            <p>Thông tin sản phẩm đã mua</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="col-lg-9">
+                <div class="profile-content-card">
+                    <h3 class="section-title-profile text-start mb-4">LỊCH SỬ NẠP GAME</h3>
+                    
+                    @if (!Model.Any())
+                    {
+                        <div class="text-center py-5">
+                            <i class="ph-bold ph-folder-open text-muted fs-1"></i>
+                            <p class="mt-3 text-muted">Bạn chưa có yêu cầu nạp game nào.</p>
+                            <a href="/" class="btn btn-primary mt-2">Nạp game ngay</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Ngày gửi</th>
+                                        <th>Loại Game</th>
+                                        <th>Gói nạp</th>
+                                        <th>Số tiền</th>
+                                        <th>Trạng thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>@item.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                                            <td><span class="badge bg-secondary">@item.GameType</span></td>
+                                            <td class="fw-bold">@item.PackageName</td>
+                                            <td class="text-danger fw-bold">@item.Price.ToString("N0") đ</td>
+                                            <td>
+                                                @if (item.Status == "Pending")
+                                                {
+                                                    <span class="badge bg-warning text-dark"><i class="ph-bold ph-clock"></i> Đang chờ duyệt</span>
+                                                }
+                                                else if (item.Status == "Completed")
+                                                {
+                                                    <span class="badge bg-success"><i class="ph-bold ph-check-circle"></i> Đã hoàn thành</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger"><i class="ph-bold ph-x-circle"></i> Đã hủy</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Kế thừa style từ Profile */
+    .profile-page-wrapper { background: #f8fafc; min-height: 100vh; }
+    .profile-sidebar { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    .sidebar-item { display: flex; align-items: center; gap: 15px; padding: 15px 20px; color: #475569; text-decoration: none; transition: 0.2s; border-left: 4px solid transparent; }
+    .sidebar-item:hover, .sidebar-item.active { background: #f1f5f9; border-left-color: #6366f1; color: #1e293b; }
+    .sidebar-item.active i { color: #6366f1; }
+    .sidebar-item i { font-size: 1.5rem; color: #94a3b8; }
+    .sidebar-item div strong { display: block; font-size: 0.95rem; }
+    .sidebar-item div p { margin: 0; font-size: 0.75rem; color: #94a3b8; }
+    .profile-content-card { background: white; border-radius: 15px; padding: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    .section-title-profile { font-weight: 900; color: #1e293b; border-bottom: 2px solid #6366f1; display: inline-block; padding-bottom: 5px; }
+</style>

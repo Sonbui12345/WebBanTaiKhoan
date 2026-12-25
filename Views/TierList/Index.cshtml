@@ -1,0 +1,32 @@
+@model IEnumerable<WebBanAcc.Models.Tier>
+@{
+    ViewData["Title"] = "Tier List";
+}
+
+<link rel="stylesheet" href="~/css/tierlist.css" />
+
+<div class="container mt-5">
+    <h1 class="text-center mb-5" style="color: var(--accent-cyan);">HONKAI: STAR RAIL TIER LIST</h1>
+
+    @foreach (var tier in Model.OrderBy(t => t.Name))
+    {
+        <div class="tier-row">
+            <div class="tier-label" style="background-color: @tier.Color;">
+                @tier.Name
+            </div>
+            <div class="tier-chars">
+                @foreach (var character in tier.Characters)
+                {
+                    <a asp-action="Details" asp-route-id="@character.Id" class="tier-char-card text-decoration-none text-white">
+                        <img src="@character.IconUrl" alt="@character.Name" />
+                        <span>@character.Name</span>
+                    </a>
+                }
+                @if (!tier.Characters.Any())
+                {
+                    <span class="text-muted d-flex align-items-center">Chưa có nhân vật</span>
+                }
+            </div>
+        </div>
+    }
+</div>

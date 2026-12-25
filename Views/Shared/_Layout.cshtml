@@ -1,0 +1,257 @@
+@using Microsoft.AspNetCore.Http
+@using System.Text.Json
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WebBanAcc</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/storefront.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@@phosphor-icons/web"></script>
+
+    <!-- Open Graph / Facebook / Zalo Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bit.ly/Shopsuibon">
+    <meta property="og:title" content="Shop ACC Sui Bờn - Chuyên ACC Game Giá Rẻ">
+    <meta property="og:description" content="Uy tín - Chất lượng - Giao dịch tự động 24/7. Hỗ trợ nạp game chiết khấu cao.">
+    <meta property="og:image" content="https://res.cloudinary.com/dtft2lttz/image/upload/v1777986419/background_lxjm7r.png">
+
+    <!-- Twitter Preview -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://bit.ly/Shopsuibon">
+    <meta property="twitter:title" content="Shop ACC Sui Bờn - Chuyên ACC Game Giá Rẻ">
+    <meta property="twitter:description" content="Uy tín - Chất lượng - Giao dịch tự động 24/7.">
+    <meta property="twitter:image" content="https://res.cloudinary.com/dtft2lttz/image/upload/v1777986419/background_lxjm7r.png">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="main-bg-wrapper"></div>
+    <div class="main-overlay"></div>
+    @if (Context.Request.Headers["User-Agent"].ToString().Contains("Mobi") == false)
+    {
+        <!-- Animated Background Effects - Only for Desktop -->
+        <div class="particles-container">
+            @for (int i = 0; i < 8; i++) { <div class="particle"></div> }
+        </div>
+        <div class="shooting-stars-wrapper">
+            @for (int i = 0; i < 50; i++) { <div class="shooting-star"></div> }
+        </div>
+    }
+
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm store-navbar mb-0">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="https://cdn-icons-png.flaticon.com/512/860/860086.png" width="35" height="35" alt="Logo">
+                </a>
+                
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="ph-bold ph-list text-white fs-2"></i>
+                </button>
+                
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-center">
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="/TierList">Tier List</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#footer-section">Hỗ trợ KH</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#topup-game-section">Nạp tiền</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#topup-game-section">Nạp game</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Chính Sách Bảo Hành</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Lịch Sử Mua</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Quy định mua bán</a></li>
+                    </ul>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    @if (Context.Session.GetString("Role") == "Admin" || Context.Session.GetString("Username") == "SONADMIN")
+                    {
+                        <a href="/Accounts" class="admin-nav-btn me-2">
+                            <i class="ph-fill ph-shield-check"></i>
+                            <span>ADMIN</span>
+                        </a>
+                    }
+                    <a asp-controller="Cart" asp-action="Index" class="nav-link position-relative me-3">
+                        <i class="ph-fill ph-shopping-cart fs-3 text-white"></i>
+                        <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.7rem;">
+                            @(Context.Session.GetString("Cart") != null ? JsonSerializer.Deserialize<List<WebBanAcc.Controllers.CartItem>>(Context.Session.GetString("Cart")).Count : 0)
+                        </span>
+                    </a>
+                    @if (Context.Session.GetString("Username") != null)
+                    {
+                        <div class="user-dropdown">
+                            <div class="user-trigger">
+                                @if (!string.IsNullOrEmpty(Context.Session.GetString("AvatarUrl")))
+                                {
+                                    <img src="@Context.Session.GetString("AvatarUrl")" class="avatar-circle" alt="Avatar" style="object-fit: cover;" />
+                                }
+                                else
+                                {
+                                    <div class="avatar-circle">@Context.Session.GetString("Username").Substring(0, 1).ToUpper()</div>
+                                }
+                                <span class="user-name-text">@Context.Session.GetString("Username")</span>
+                            </div>
+                            <div class="dropdown-panel">
+                                <div class="dropdown-user-info">
+                                    @if (!string.IsNullOrEmpty(Context.Session.GetString("AvatarUrl")))
+                                    {
+                                        <img src="@Context.Session.GetString("AvatarUrl")" class="avatar-circle-large" alt="Avatar" style="object-fit: cover;" />
+                                    }
+                                    else
+                                    {
+                                        <div class="avatar-circle-large">@Context.Session.GetString("Username").Substring(0, 1).ToUpper()</div>
+                                    }
+                                    <span class="full-name">@Context.Session.GetString("Username")</span>
+                                </div>
+                                <div class="dropdown-balance-row">
+                                    <span>Số dư:</span>
+                                    <span class="balance-value">0 VND</span>
+                                </div>
+                                <div class="dropdown-menu-list">
+                                    <a href="#" class="menu-item">
+                                        <i class="ph-bold ph-shopping-cart"></i>
+                                        <span>Đơn hàng</span>
+                                    </a>
+                                    
+                                    @if (Context.Session.GetString("Role") == "Admin" || Context.Session.GetString("Username") == "SONADMIN")
+                                {
+                                    <div class="menu-item-group admin-only-item">
+                                        <a href="/Admin/Inbox" class="menu-item highlight-admin">
+                                            <i class="ph-bold ph-envelope-simple-open"></i>
+                                            <span>Hộp thư nạp game</span>
+                                            <span class="badge-new">NEW</span>
+                                        </a>
+                                        <a href="/AdminTierList" class="menu-item highlight-admin mt-1">
+                                            <i class="ph-bold ph-list-numbers"></i>
+                                            <span>Quản lý Tier List</span>
+                                        </a>
+                                    </div>
+                                }
+                                <div class="menu-item-group">
+                                    <a href="/User/TopupHistory" class="menu-item">
+                                        <i class="ph-bold ph-game-controller"></i>
+                                        <span>Lịch sử nạp game</span>
+                                    </a>
+                                </div>
+                                <div class="menu-item-group">
+                                        <div class="menu-item has-arrow">
+                                            <i class="ph-bold ph-user"></i>
+                                            <span>Hồ sơ</span>
+                                            <i class="ph-bold ph-caret-down ms-auto"></i>
+                                        </div>
+                                        <div class="sub-menu">
+                                            <a asp-controller="User" asp-action="Profile">Thông tin tài khoản</a>
+                                            <a asp-controller="User" asp-action="Profile">Lịch sử nạp</a>
+                                        </div>
+                                    </div>
+
+                                    <a asp-controller="User" asp-action="Logout" class="menu-item logout-item">
+                                        <i class="ph-bold ph-sign-out"></i>
+                                        <span>Log Out</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <a asp-controller="User" asp-action="Register" class="btn-auth-glass">Đăng ký</a>
+                        <a asp-controller="User" asp-action="Login" class="btn-auth-glass">Đăng nhập</a>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div>
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+    <footer id="footer-section" class="store-footer">
+        <div class="container">
+            <h2 class="footer-brand-title">Shop ACC Sui Bờn</h2>
+            <div class="row">
+                <div class="col-md-4 footer-column">
+                    <h4>Về chúng tôi</h4>
+                    <p>Shop ACC Sui Bờn luôn đáp ứng nhu cầu, niềm tin tưởng của khách hàng khi muốn tìm một Account chất lượng để trải nghiệm tựa game yêu thích với tiêu chí: Rẻ - Chất lượng - An toàn.</p>
+                    <p>Chúng tôi với đội ngũ chuyên nghiệp, luôn hỗ trợ khách hàng nhanh chóng hiệu quả.</p>
+                </div>
+                <div class="col-md-4 footer-column">
+                    <h4>Sản phẩm và dịch vụ</h4>
+                    <ul>
+                        <li>ACC VIP</li>
+                        <li>ACC REROLL</li>
+                        <li>ACC RANDOM</li>
+                        <li>NẠP GAME</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 footer-column">
+                    <h4>Liên hệ</h4>
+                    <ul>
+                        <li><i class="ph-fill ph-phone"></i> Hotline: 0372790362</li>
+                        <li><i class="ph-fill ph-chat-circle-dots"></i> Zalo: 0372790362</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Shop ACC Sui Bờn - Chuyên cung cấp tài khoản Game uy tín. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Social & Top Buttons -->
+    <div class="floating-controls">
+        <a href="#" id="backToTop" class="control-icon top-bg" title="Về đầu trang">
+            <i class="ph-fill ph-caret-double-up"></i>
+        </a>
+        <a href="#" class="control-icon zalo-bg" title="Chat Zalo">
+            <i class="ph-fill ph-chat-circle"></i>
+        </a>
+        <a href="https://www.facebook.com/son.bui.747383" target="_blank" class="control-icon fb-bg" title="Facebook Page">
+            <i class="ph-fill ph-facebook-logo"></i>
+        </a>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        // Back to Top functionality
+        const backToTop = document.getElementById('backToTop');
+        window.onscroll = function() {
+            if (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        };
+
+        backToTop.onclick = function(e) {
+            e.preventDefault();
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        };
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        // Xử lý Dropdown ổn định
+        let dropdownTimer;
+        const dropdown = document.querySelector('.user-dropdown');
+        
+        if(dropdown) {
+            dropdown.addEventListener('mouseenter', () => {
+                clearTimeout(dropdownTimer);
+                dropdown.classList.add('active');
+            });
+            
+            dropdown.addEventListener('mouseleave', () => {
+                dropdownTimer = setTimeout(() => {
+                    dropdown.classList.remove('active');
+                }, 800); // Đợi 0.8s mới đóng giúp người dùng dễ bấm Log Out hơn
+            });
+        }
+    </script>
+</body>
+</html>

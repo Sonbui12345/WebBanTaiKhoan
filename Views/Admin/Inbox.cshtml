@@ -1,0 +1,160 @@
+@model IEnumerable<WebBanAcc.Models.TopupRequest>
+@{
+    ViewData["Title"] = "Hộp thư yêu cầu nạp game";
+}
+
+<div class="container mt-5 mb-5">
+    @Html.AntiForgeryToken()
+    <div class="admin-inbox-header d-flex justify-content-between align-items-center mb-4 p-4 rounded-4" style="background: rgba(0,0,0,0.4); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);">
+        <div>
+            <h2 class="premium-title m-0">
+                <i class="ph-fill ph-tray"></i> HỘP THƯ YÊU CẦU NẠP
+                <span class="sparkle"></span>
+            </h2>
+            <p class="text-light-50 m-0 opacity-75">Hệ thống quản lý đơn nạp game thời gian thực</p>
+        </div>
+        <div class="total-badge">
+            <span class="label">Tổng đơn:</span>
+            <span class="count">@Model.Count()</span>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle m-0">
+                <thead class="bg-light text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">
+                    <tr>
+                        <th class="ps-4">Khách hàng</th>
+                        <th>Thông tin Game</th>
+                        <th>Gói nạp / Giá</th>
+                        <th>Tài khoản / MK</th>
+                        <th>Trạng thái</th>
+                        <th class="text-end pe-4">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="avatar-sm bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;">
+                                        @item.User.Username.Substring(0, 1).ToUpper()
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">@item.User.Username</div>
+                                        <div class="text-muted small">@item.CreatedAt.ToString("dd/MM/yyyy HH:mm")</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-info-subtle text-info rounded-pill">@item.GameType</span>
+                                <div class="mt-1 small">Server: <strong>@item.Server</strong></div>
+                                <div class="small">Tên: <strong>@item.CharacterName</strong></div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-primary">@item.PackageName</div>
+                                <div class="text-danger fw-bold">@item.Price.ToString("N0") đ</div>
+                            </td>
+                            <td>
+                                <div class="small">TK: <code class="bg-light p-1 rounded">@item.PhoneNumber</code></div>
+                                <div class="small mt-1">MK: <code class="bg-light p-1 rounded">@item.Password</code></div>
+                                <div class="small mt-1">UID: <span class="text-muted">@item.UID</span></div>
+                            </td>
+                            <td>
+                                @if (item.Status == "Pending")
+                                {
+                                    <span class="status-badge status-pending"><i class="ph-bold ph-clock"></i> Chờ xử lý</span>
+                                }
+                                else if (item.Status == "Completed")
+                                {
+                                    <span class="status-badge status-completed"><i class="ph-bold ph-check-circle"></i> Hoàn thành</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge status-cancelled"><i class="ph-bold ph-x-circle"></i> Đã hủy</span>
+                                }
+                            </td>
+                            <td class="text-end pe-4">
+                                <div class="d-flex gap-2 justify-content-end">
+                                    @if (item.Status == "Pending")
+                                    {
+                                        <form asp-action="UpdateStatus" method="post" onsubmit="return confirm('Xác nhận Duyệt đơn này?')">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <input type="hidden" name="status" value="Completed" />
+                                            <button type="submit" class="btn btn-sm btn-success rounded-3"><i class="ph-bold ph-check"></i> Duyệt</button>
+                                        </form>
+
+                                        <form asp-action="UpdateStatus" method="post" onsubmit="return confirm('Xác nhận Hủy đơn này?')">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <input type="hidden" name="status" value="Cancelled" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-3"><i class="ph-bold ph-x"></i> Hủy</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <button class="btn btn-sm btn-light disabled rounded-3">Xong</button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .premium-title {
+        font-weight: 900;
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+        background: linear-gradient(to right, #fff, #facc15, #fff);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 20px rgba(250, 204, 21, 0.4);
+        animation: shine 3s linear infinite;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    @@keyframes shine {
+        to { background-position: 200% center; }
+    }
+
+    .total-badge {
+        background: rgba(250, 204, 21, 0.1);
+        border: 1px solid rgba(250, 204, 21, 0.3);
+        padding: 8px 20px;
+        border-radius: 50px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 0 15px rgba(250, 204, 21, 0.2);
+    }
+
+    .total-badge .label { color: #fff; font-size: 0.85rem; font-weight: 600; opacity: 0.8; }
+    .total-badge .count { color: #facc15; font-size: 1.2rem; font-weight: 900; }
+
+    .status-badge {
+        padding: 5px 12px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-completed { background: #dcfce7; color: #166534; }
+    .status-cancelled { background: #fee2e2; color: #991b1b; }
+
+    .table-hover tbody tr:hover {
+        background-color: #f8fafc;
+    }
+</style>

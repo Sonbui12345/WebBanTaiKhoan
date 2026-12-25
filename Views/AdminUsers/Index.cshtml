@@ -1,0 +1,52 @@
+@model IEnumerable<WebBanAcc.Models.AppUser>
+
+@{
+    ViewData["Title"] = "User Management";
+    Layout = "_AdminLayout";
+}
+
+<div class="overview-header">
+    <h1>User Management</h1>
+</div>
+
+<div class="content-area glass-panel">
+    <table class="glass-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.Id</td>
+                    <td>@user.Username</td>
+                    <td>@user.Email</td>
+                    <td>@user.Role</td>
+                    <td>
+                        @if(user.IsBanned) {
+                            <span class="badge-status badge-banned">Banned</span>
+                        } else {
+                            <span class="badge-status badge-active">Active</span>
+                        }
+                    </td>
+                    <td>
+                        <form asp-action="ToggleBan" asp-route-id="@user.Id" method="post" style="display:inline;">
+                            @if(user.IsBanned) {
+                                <button type="submit" class="btn-sm-glass">Unban User</button>
+                            } else {
+                                <button type="submit" class="btn-sm-glass btn-ban">Ban (Khóa)</button>
+                            }
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

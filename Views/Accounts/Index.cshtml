@@ -1,0 +1,45 @@
+@model IEnumerable<WebBanAcc.Models.AccountProduct>
+
+@{
+    ViewData["Title"] = "Quản lý Tài Khoản";
+    Layout = "_AdminLayout";
+}
+
+<div class="overview-header">
+    <h1>Danh sách Tài Khoản đang bán</h1>
+    <a asp-action="Create" class="btn-gradient btn-gradient-sm">Thêm tài khoản mới</a>
+</div>
+
+<div class="content-area glass-panel">
+    <table class="glass-table">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Title)</th>
+                <th>@Html.DisplayNameFor(model => model.Price)</th>
+                <th>@Html.DisplayNameFor(model => model.Category)</th>
+                <th>@Html.DisplayNameFor(model => model.IsSold)</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Title)</td>
+            <td>@Html.DisplayFor(modelItem => item.Price)</td>
+            <td>@Html.DisplayFor(modelItem => item.Category.Name)</td>
+            <td>
+                @if(item.IsSold) {
+                    <span class="badge bg-danger">Đã bán</span>
+                } else {
+                    <span class="badge bg-success">Đang bán</span>
+                }
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Sửa</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Xóa</a>
+            </td>
+        </tr>
+}
+    </tbody>
+    </table>
+</div>

@@ -1,0 +1,30 @@
+## .NET / Visual Studio / Rider
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+
+## Secrets & Local Config (giữ nguyên trên máy local, không đẩy lên GitHub)
+appsettings.json
+appsettings.Development.json
+.env
+*.env
+
+## Node / Frontend
+node_modules/
+npm-debug.log*
+
+## Database / Temp
+*.mdf
+*.ldf
+*.bak
+*.db
+*.sqlite
+*.tmp

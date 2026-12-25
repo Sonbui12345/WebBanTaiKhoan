@@ -1,0 +1,490 @@
+@model IEnumerable<WebBanAcc.Models.AccountProduct>
+
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<!-- Marquee Bar -->
+<div class="marquee-bar">
+    <div class="marquee-content">
+        NẾU ĐƠN NẠP GAME LỖI, HÃY IB ZALO SHOP HỖ TRỢ NHA CÁC BẠN &nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp; CHÀO MỪNG BẠN ĐẾN VỚI SHOP ACC SUI BỜN
+    </div>
+</div>
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <h1 class="hero-title">Shop ACC Sui Bờn</h1>
+
+    <div class="split-layout">
+        <!-- Left: Video Guide -->
+        <div class="left-content">
+            <span class="video-title">HƯỚNG DẪN MUA ACC SHOP SUI BỜN</span>
+            <div class="video-container">
+                <!-- Direct MP4 from Cloudinary - No more bars! -->
+                <video autoplay muted loop playsinline>
+                    <source src="https://res.cloudinary.com/dtft2lttz/video/upload/v1777993079/Cyrene_cqsvb8.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-overlay"></div>
+            </div>
+        </div>
+
+        <!-- Right: Vertical Categories -->
+        <div class="right-content">
+            <a href="#genshin" class="vertical-btn">
+                <img src="https://res.cloudinary.com/dtft2lttz/image/upload/v1777988291/Genshin_Impact_img2ym.webp" alt="Genshin" class="category-icon" />
+                Mua Acc Genshin Impact
+            </a>
+            <a href="#zzz" class="vertical-btn">
+                <img src="https://res.cloudinary.com/dtft2lttz/image/upload/v1777988307/zenless-zone-zero-logo-by-me-kip-v0-j0ojh2twl45d1_l9i7bf.jpg" alt="ZZZ" class="category-icon" />
+                Mua Acc Zenless Zone Zero
+            </a>
+            <a href="#hsr" class="vertical-btn">
+                <img src="https://res.cloudinary.com/dtft2lttz/image/upload/v1777988158/honkai-star-rail_k8kg_kt4f1m.jpg" alt="HSR" class="category-icon" />
+                Mua Acc Honkai Star Rail
+            </a>
+            <a href="#ww" class="vertical-btn">
+                <img src="https://res.cloudinary.com/dtft2lttz/image/upload/v1777988285/ab6761610000e5eb2c039ae6de340c93ed6ff349_s8jpwh.jpg" alt="WW" class="category-icon" />
+                Mua Acc Wuthering Waves
+            </a>
+            <a href="#topup-game-section" class="vertical-btn">
+                <i class="ph-fill ph-currency-circle-dollar" style="color: #10b981;"></i>
+                Nạp tiền
+            </a>
+            <a href="#footer-section" class="vertical-btn">
+                <i class="ph-fill ph-headset" style="color: #6b7280;"></i>
+                Hỗ trợ khách hàng (24/7)
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bottom-alert">
+    Page cũ đang lỗi, anh em ib page mới để được xử lý <span>ấn vào đây</span>
+</div>
+
+<div class="product-section-wrapper">
+    <div class="container">
+        <!-- HONKAI STAR RAIL SECTION -->
+        <div id="hsr" class="section-title glowing-text" style="color: #1e1b4b; border-left: 8px solid #6366f1; padding-left: 20px; font-weight: 900;">
+            <i class="ph-fill ph-planet"></i> HONKAI STAR RAIL
+        </div>
+        
+        <div class="product-grid mb-5">
+            @foreach (var item in Model.Where(x => x.CategoryId == 4))
+            {
+                <div class="product-card" 
+                     data-title="@item.Title" 
+                     data-price="@item.Price.ToString("N0") đ" 
+                     data-img="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://images.unsplash.com/photo-1605901309584-818e25960b8f?auto=format&fit=crop&w=500&q=60" : item.ImageUrl)"
+                     data-desc="@item.Description"
+                     data-status="@(item.IsSold ? "Đã bán" : "Còn hàng")"
+                     onclick="showAccountDetails(this, event)">
+                    <div class="product-server">Server Asia</div>
+                    <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://images.unsplash.com/photo-1605901309584-818e25960b8f?auto=format&fit=crop&w=500&q=60" : item.ImageUrl)" alt="@item.Title" class="product-image" />
+                    <div class="product-title">@item.Title</div>
+                    
+                    @if(item.IsSold) {
+                        <div class="product-status" style="color: #ef4444;">Đã bán</div>
+                    } else {
+                        <div class="product-status">Còn hàng</div>
+                    }
+                    
+                    <div class="product-price">@item.Price.ToString("N0") đ</div>
+                    <button class="btn-add-cart-mini" onclick="event.stopPropagation(); addToCart(@item.Id)">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Thêm giỏ hàng
+                    </button>
+                </div>
+            }
+        </div>
+
+        <hr class="my-5 opacity-25">
+
+        <!-- ZENLESS ZONE ZERO SECTION -->
+        <div id="zzz" class="section-title glowing-text-zzz">
+            <i class="ph-fill ph-circle-dashed"></i> ZENLESS ZONE ZERO
+        </div>
+        
+        <div class="product-grid mb-5">
+            @foreach (var item in Model.Where(x => x.CategoryId == 6))
+            {
+                <div class="product-card" 
+                     data-title="@item.Title" 
+                     data-price="@item.Price.ToString("N0") đ" 
+                     data-img="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://images.unsplash.com/photo-1605901309584-818e25960b8f?auto=format&fit=crop&w=500&q=60" : item.ImageUrl)"
+                     data-desc="@item.Description"
+                     data-status="@(item.IsSold ? "Đã bán" : "Còn hàng")"
+                     onclick="showAccountDetails(this, event)">
+                    <div class="product-server">Server Asia</div>
+                    <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://images.unsplash.com/photo-1605901309584-818e25960b8f?auto=format&fit=crop&w=500&q=60" : item.ImageUrl)" alt="@item.Title" class="product-image" />
+                    <div class="product-title">@item.Title</div>
+                    
+                    @if(item.IsSold) {
+                        <div class="product-status" style="color: #ef4444;">Đã bán</div>
+                    } else {
+                        <div class="product-status">Còn hàng</div>
+                    }
+                    
+                    <div class="product-price">@item.Price.ToString("N0") đ</div>
+                    <button class="btn-add-cart-mini" onclick="event.stopPropagation(); addToCart(@item.Id)">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Thêm giỏ hàng
+                    </button>
+                </div>
+            }
+            @if(!Model.Any(x => x.CategoryId == 6)) {
+                <div class="product-card" style="opacity: 0.9; background: rgba(0,0,0,0.05); border: 2px dashed #fbbf24; justify-content: center; align-items: center; min-height: 250px;">
+                    <div style="text-align: center;">
+                        <i class="ph-fill ph-clock-countdown" style="font-size: 3.5rem; margin-bottom: 15px; color: #f59e0b;"></i>
+                        <p class="placeholder-text-prominent" style="font-size: 1.2rem;">Đang cập nhật tài khoản ZZZ...</p>
+                        <p style="color: #6b7280; font-size: 0.9rem;">Vui lòng quay lại sau ít phút</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <hr class="my-5 opacity-25">
+
+        <!-- GENSHIN IMPACT SECTION -->
+        <div id="genshin" class="section-title glowing-text-genshin" style="color: #064e3b; border-left: 8px solid #10b981; padding-left: 20px; font-weight: 900;">
+            <i class="ph-fill ph-sword genshin-icon"></i> GENSHIN IMPACT
+        </div>
+        
+        <div class="product-grid mb-5">
+            @foreach (var item in Model.Where(x => x.CategoryId == 3))
+            {
+                <div class="product-card" 
+                     data-title="@item.Title" 
+                     data-price="@item.Price.ToString("N0") đ" 
+                     data-img="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://images.unsplash.com/photo-1605901309584-818e25960b8f?auto=format&fit=crop&w=500&q=60" : item.ImageUrl)"
+                     data-desc="@item.Description"
+                     data-status="@(item.IsSold ? "Đã bán" : "Còn hàng")"
+                     onclick="showAccountDetails(this, event)">
+                    <div class="product-server">Server Asia</div>
+                    <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://images.unsplash.com/photo-1605901309584-818e25960b8f?auto=format&fit=crop&w=500&q=60" : item.ImageUrl)" alt="@item.Title" class="product-image" />
+                    <div class="product-title">@item.Title</div>
+                    
+                    @if(item.IsSold) {
+                        <div class="product-status" style="color: #ef4444;">Đã bán</div>
+                    } else {
+                        <div class="product-status">Còn hàng</div>
+                    }
+                    
+                    <div class="product-price">@item.Price.ToString("N0") đ</div>
+                    <button class="btn-add-cart-mini" onclick="event.stopPropagation(); addToCart(@item.Id)">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Thêm giỏ hàng
+                    </button>
+                </div>
+            }
+        </div>
+
+        <hr class="my-5 opacity-25">
+
+        <!-- WUTHERING WAVES SECTION -->
+        <div id="ww" class="section-title glowing-text-ww" style="color: #0f172a; border-left: 8px solid #334155; padding-left: 20px; font-weight: 900;">
+            <i class="ph-fill ph-lightning ww-icon"></i> WUTHERING WAVES
+        </div>
+        
+        <div class="product-grid">
+            @foreach (var item in Model.Where(x => x.CategoryId == 5))
+            {
+                <div class="product-card" 
+                     data-title="@item.Title" 
+                     data-price="@item.Price.ToString("N0") đ" 
+                     data-img="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://images.unsplash.com/photo-1605901309584-818e25960b8f?auto=format&fit=crop&w=500&q=60" : item.ImageUrl)"
+                     data-desc="@item.Description"
+                     data-status="@(item.IsSold ? "Đã bán" : "Còn hàng")"
+                     onclick="showAccountDetails(this, event)">
+                    <div class="product-server">Server Asia</div>
+                    <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://images.unsplash.com/photo-1605901309584-818e25960b8f?auto=format&fit=crop&w=500&q=60" : item.ImageUrl)" alt="@item.Title" class="product-image" />
+                    <div class="product-title">@item.Title</div>
+                    
+                    @if(item.IsSold) {
+                        <div class="product-status" style="color: #ef4444;">Đã bán</div>
+                    } else {
+                        <div class="product-status">Còn hàng</div>
+                    }
+                    
+                    <div class="product-price">@item.Price.ToString("N0") đ</div>
+                    <button class="btn-add-cart-mini" onclick="event.stopPropagation(); addToCart(@item.Id)">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Thêm giỏ hàng
+                    </button>
+                </div>
+            }
+        </div>
+
+        @if(!Model.Any()) {
+            <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #888; background: white; border-radius: 10px;">
+                <h4>Hiện chưa có sản phẩm nào.</h4>
+                <p>Vào mục <a href="/Accounts" style="color: #6366f1;">Admin Panel</a> để đăng tài khoản đầu tiên nhé!</p>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- CÀY THUÊ SECTION -->
+<div class="service-section">
+    <div class="container">
+        <h2 class="service-section-title">DỊCH VỤ CÀY THUÊ</h2>
+        <div class="service-grid">
+            <!-- Honkai Star Rail -->
+            <div class="service-card">
+                <img src="https://res.cloudinary.com/dtft2lttz/image/upload/v1777988158/honkai-star-rail_k8kg_kt4f1m.jpg" alt="Honkai Service" class="service-image" />
+                <div class="service-title">Cày Thuê Honkai Star Rail</div>
+                <div class="service-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">ĐANG CÀY</span>
+                        <span class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">ĐÃ CÀY</span>
+                        <span class="stat-value">151</span>
+                    </div>
+                </div>
+                <a href="#" class="btn-service">
+                    <i class="ph-fill ph-sparkle"></i> THUÊ CÀY
+                </a>
+            </div>
+
+            <!-- Genshin Impact -->
+            <div class="service-card">
+                <img src="https://res.cloudinary.com/dtft2lttz/image/upload/v1777988291/Genshin_Impact_img2ym.webp" alt="Genshin Service" class="service-image" />
+                <div class="service-title">Cày Thuê Genshin Impact</div>
+                <div class="service-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">ĐANG CÀY</span>
+                        <span class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">ĐÃ CÀY</span>
+                        <span class="stat-value">26</span>
+                    </div>
+                </div>
+                <a href="#" class="btn-service">
+                    <i class="ph-fill ph-sparkle"></i> THUÊ CÀY
+                </a>
+            </div>
+
+            <!-- Wuthering Waves -->
+            <div class="service-card">
+                <img src="https://res.cloudinary.com/dtft2lttz/image/upload/v1777988285/ab6761610000e5eb2c039ae6de340c93ed6ff349_s8jpwh.jpg" alt="WW Service" class="service-image" />
+                <div class="service-title">Cày Thuê Wuthering Waves</div>
+                <div class="service-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">ĐANG CÀY</span>
+                        <span class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">ĐÃ CÀY</span>
+                        <span class="stat-value">4</span>
+                    </div>
+                </div>
+                <a href="#" class="btn-service">
+                    <i class="ph-fill ph-sparkle"></i> THUÊ CÀY
+                </a>
+            </div>
+
+            <!-- Event -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=500&q=60" alt="Event Service" class="service-image" />
+                <div class="service-title">Nhận 4 Mốc Sự Kiện</div>
+                <div class="service-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">ĐANG CÀY</span>
+                        <span class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">ĐÃ CÀY</span>
+                        <span class="stat-value">22</span>
+                    </div>
+                </div>
+                <a href="#" class="btn-service">
+                    <i class="ph-fill ph-sparkle"></i> THUÊ CÀY
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NẠP GAME SECTION -->
+<div id="topup-game-section" class="service-section" style="background: rgba(255,255,255,0.03);">
+    <div class="container">
+        <h2 class="service-section-title">NHẬN NẠP GAME GIÁ RẺ</h2>
+        <div class="service-grid">
+            <!-- Top up Genshin -->
+            <div class="service-card" style="background: #e3f2fd; border-color: #90caf9;">
+                <img src="https://res.cloudinary.com/dtft2lttz/image/upload/v1777988291/Genshin_Impact_img2ym.webp" alt="Nạp Genshin" class="service-image" />
+                <div class="service-title" style="color: #0d47a1;">Nạp Genshin Impact (Chiết khấu cao)</div>
+                <p style="color: #1565c0; text-align: center; margin-bottom: 20px;">An toàn - Nhanh chóng - Có bill</p>
+                <a href="#" class="btn-service" style="background: linear-gradient(135deg, #1976d2, #0288d1);">
+                    <i class="ph-fill ph-credit-card"></i> NẠP NGAY
+                </a>
+            </div>
+
+            <!-- Top up Honkai -->
+            <a href="/Home/TopupHonkai" class="service-card" style="background: #f3e5f5; border-color: #ce93d8; text-decoration: none; display: flex;">
+                <img src="https://res.cloudinary.com/dtft2lttz/image/upload/v1777988158/honkai-star-rail_k8kg_kt4f1m.jpg" alt="Nạp Honkai" class="service-image" />
+                <div class="service-title" style="color: #4a148c;">Nạp Honkai Star Rail</div>
+                <p style="color: #6a1b9a; text-align: center; margin-bottom: 20px;">Nạp qua UID - Bảo mật 100%</p>
+                <div class="btn-service" style="background: linear-gradient(135deg, #7b1fa2, #9c27b0);">
+                    <i class="ph-fill ph-credit-card"></i> NẠP NGAY
+                </div>
+            </a>
+            
+            <!-- Top up Zenless -->
+            <div class="service-card" style="background: #fff3e0; border-color: #ffcc80;">
+                <img src="https://res.cloudinary.com/dtft2lttz/image/upload/v1777988307/zenless-zone-zero-logo-by-me-kip-v0-j0ojh2twl45d1_l9i7bf.jpg" alt="Nạp ZZZ" class="service-image" />
+                <div class="service-title" style="color: #e65100;">Nạp Zenless Zone Zero</div>
+                <p style="color: #ef6c00; text-align: center; margin-bottom: 20px;">Giá cực sốc - Uy tín hàng đầu</p>
+                <a href="#" class="btn-service" style="background: linear-gradient(135deg, #f57c00, #ff9800);">
+                    <i class="ph-fill ph-credit-card"></i> NẠP NGAY
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- THU MUA ACC SECTION -->
+<div class="buyback-section">
+    <div class="container">
+        <div class="buyback-banner">
+            <div class="buyback-content">
+                <h2>THU MUA ACC HONKAI STAR RAIL</h2>
+                <p>Bạn có tài khoản Honkai Star Rail không dùng tới? Bạn muốn đổi acc hoặc cần thanh lý nhanh với giá tốt nhất thị trường? <br> Hãy liên hệ ngay với Shop Sui Bờn - Thu mua nhanh gọn, uy tín, thanh toán trong 5 phút!</p>
+                <a href="#" class="btn-buyback">LIÊN HỆ BÁN ACC NGAY</a>
+            </div>
+            <div class="buyback-visual">
+                <img src="https://res.cloudinary.com/dtft2lttz/image/upload/v1777988158/honkai-star-rail_k8kg_kt4f1m.jpg" alt="Buyback Honkai" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Account Details Modal -->
+<div id="accountModal" class="modal-overlay">
+    <div class="modal-content-glass">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <div class="modal-body-custom">
+            <div class="modal-left">
+                <img id="modalImg" src="" alt="Account Image" />
+            </div>
+            <div class="modal-right">
+                <h2 id="modalTitle"></h2>
+                <div class="modal-badges">
+                    <span id="modalServer" class="badge-custom">Server Asia</span>
+                    <span id="modalStatus" class="badge-custom status-green">Còn hàng</span>
+                </div>
+                <div class="modal-price" id="modalPrice"></div>
+                <div class="modal-description">
+                    <h4>Mô tả tài khoản:</h4>
+                    <p id="modalDesc"></p>
+                </div>
+                <div class="modal-actions">
+                    <a href="#" class="btn-buy-now">MUA NGAY</a>
+                    <a href="#" class="btn-contact-support">LIÊN HỆ HỖ TRỢ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function createStarBurst(x, y) {
+            // Tắt hiệu ứng này trên Mobile để tránh lag cực mạnh
+            if (window.innerWidth <= 768) return;
+
+            const colors = ['#6366f1', '#ec4899', '#facc15', '#10b981'];
+            for (let i = 0; i < 15; i++) {
+                const star = document.createElement('div');
+                star.className = 'click-star';
+                star.style.left = x + 'px';
+                star.style.top = y + 'px';
+                
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                star.style.background = randomColor;
+                star.style.boxShadow = `0 0 20px ${randomColor}, 0 0 40px ${randomColor}`;
+                
+                const angle = (Math.PI * 2 / 15) * i;
+                const distance = 120 + Math.random() * 100;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                star.style.setProperty('--tx', `${tx}px`);
+                star.style.setProperty('--ty', `${ty}px`);
+                
+                document.body.appendChild(star);
+                setTimeout(() => star.remove(), 800);
+            }
+        }
+
+        function showAccountDetails(element, e) {
+            // Hiệu ứng tỏa sáng sao tại vị trí click
+            createStarBurst(e.clientX, e.clientY);
+            
+            // Lấy dữ liệu từ data attributes
+            const title = element.getAttribute('data-title');
+            const price = element.getAttribute('data-price');
+            const img = element.getAttribute('data-img');
+            const desc = element.getAttribute('data-desc');
+            const status = element.getAttribute('data-status');
+
+            setTimeout(() => {
+                document.getElementById('modalTitle').innerText = title;
+                document.getElementById('modalPrice').innerText = price;
+                document.getElementById('modalImg').src = img;
+                document.getElementById('modalDesc').innerText = desc || "Chưa có mô tả chi tiết cho tài khoản này.";
+                document.getElementById('modalStatus').innerText = status;
+                
+                if(status === "Đã bán") {
+                    document.getElementById('modalStatus').classList.add('status-red');
+                    document.getElementById('modalStatus').classList.remove('status-green');
+                } else {
+                    document.getElementById('modalStatus').classList.remove('status-red');
+                    document.getElementById('modalStatus').classList.add('status-green');
+                }
+
+                document.getElementById('accountModal').classList.add('active');
+            }, window.innerWidth <= 768 ? 0 : 300); // Không đợi trên mobile
+        }
+
+        function closeModal() {
+            document.getElementById('accountModal').classList.remove('active');
+        }
+
+        function addToCart(id) {
+            fetch('/Cart/AddToCart', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'id=' + id
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showToast("Đã thêm vào giỏ hàng!");
+                    // Cập nhật số lượng trên icon giỏ hàng nếu có
+                    const cartCount = document.getElementById('cart-count');
+                    if(cartCount) cartCount.innerText = data.count;
+                } else {
+                    alert(data.message);
+                }
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'cart-toast';
+            toast.innerText = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    setTimeout(() => toast.remove(), 500);
+                }, 3000);
+            }, 100);
+        }
+    </script>
+}

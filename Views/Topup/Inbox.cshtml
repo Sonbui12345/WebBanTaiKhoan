@@ -1,0 +1,97 @@
+@model IEnumerable<WebBanAcc.Models.TopupRequest>
+@{
+    ViewData["Title"] = "Admin Inbox - Yêu cầu nạp game";
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-white fw-bold">Hộp thư yêu cầu nạp game</h2>
+        <span class="badge bg-primary fs-5">@Model.Count() yêu cầu</span>
+    </div>
+
+    <div class="admin-card-glass p-4">
+        <div class="table-responsive">
+            <table class="table table-hover text-white">
+                <thead>
+                    <tr class="border-bottom border-white-50">
+                        <th>Thời gian</th>
+                        <th>Khách hàng</th>
+                        <th>Game & Gói nạp</th>
+                        <th>Thông tin Acc (UID/Server)</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="align-middle border-bottom border-white-10">
+                            <td>@item.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                <strong>@item.User?.Username</strong><br/>
+                                <small class="text-white-50">@item.PhoneNumber</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-info">@item.GameType</span><br/>
+                                <span class="text-warning fw-bold">@item.PackageName</span>
+                            </td>
+                            <td>
+                                <div class="bg-dark p-2 rounded small">
+                                    <strong>UID:</strong> @item.UID<br/>
+                                    <strong>Server:</strong> @item.Server<br/>
+                                    <strong>Pass:</strong> <span class="text-info">@item.Password</span>
+                                </div>
+                            </td>
+                            <td>
+                                @if (item.Status == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark">Đang đợi</span>
+                                }
+                                else if (item.Status == "Completed")
+                                {
+                                    <span class="badge bg-success">Đã nạp</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Đã hủy</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="btn-group">
+                                    <form asp-action="UpdateStatus" method="post" class="me-1">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <input type="hidden" name="status" value="Completed" />
+                                        <button type="submit" class="btn btn-sm btn-success">Xong</button>
+                                    </form>
+                                    <form asp-action="UpdateStatus" method="post">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <input type="hidden" name="status" value="Rejected" />
+                                        <button type="submit" class="btn btn-sm btn-danger">Hủy</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: #0f172a;
+    }
+    .admin-card-glass {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+    }
+    .table-hover tbody tr:hover {
+        background: rgba(255, 255, 255, 0.03);
+    }
+    .border-white-10 {
+        border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+</style>

@@ -1,0 +1,117 @@
+@model WebBanAcc.Models.AccountProduct
+
+@{
+    ViewData["Title"] = "Sửa Tài Khoản";
+    Layout = "_AdminLayout";
+}
+
+<div class="overview-header">
+    <h1>Chỉnh sửa Tài Khoản</h1>
+</div>
+
+<div class="content-area">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="glass-panel p-5">
+                <form asp-action="Edit" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+                    <input type="hidden" asp-for="Id" />
+                    
+                    <div class="row">
+                        <!-- Left Column: Basic Info -->
+                        <div class="col-md-7">
+                            <h4 class="mb-4 text-primary"><i class="ph-bold ph-info"></i> Thông tin cơ bản</h4>
+                            
+                            <div class="form-group mb-4">
+                                <label asp-for="Title" class="form-label-custom"></label>
+                                <input asp-for="Title" class="form-control-glass-lg" placeholder="Ví dụ: Acc Honkai Star Rail - Acheron E2S1" />
+                                <span asp-validation-for="Title" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="form-group mb-4">
+                                <label asp-for="Description" class="form-label-custom"></label>
+                                <textarea asp-for="Description" class="form-control-glass-lg" rows="4" placeholder="Nhập mô tả chi tiết về tài khoản..."></textarea>
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label asp-for="Price" class="form-label-custom"></label>
+                                        <div class="input-group-glass">
+                                            <input asp-for="Price" class="form-control-glass-lg" type="number" step="0.01" />
+                                            <span class="input-group-text-glass">VNĐ</span>
+                                        </div>
+                                        <span asp-validation-for="Price" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label asp-for="CategoryId" class="form-label-custom"></label>
+                                        <select asp-for="CategoryId" class="form-control-glass-lg" asp-items="ViewBag.CategoryId"></select>
+                                        <span asp-validation-for="CategoryId" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Media & Security -->
+                        <div class="col-md-5">
+                            <h4 class="mb-4 text-success"><i class="ph-bold ph-shield-check"></i> Bảo mật & Hình ảnh</h4>
+                            
+                            <div class="form-group mb-4">
+                                <label asp-for="UsernameInfo" class="form-label-custom"></label>
+                                <input asp-for="UsernameInfo" class="form-control-glass-lg" placeholder="Tên đăng nhập / Email" />
+                                <span asp-validation-for="UsernameInfo" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="form-group mb-4">
+                                <label asp-for="PasswordInfo" class="form-label-custom"></label>
+                                <input asp-for="PasswordInfo" class="form-control-glass-lg" placeholder="Mật khẩu" />
+                                <span asp-validation-for="PasswordInfo" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label asp-for="ImageUpload" class="form-label-custom"></label>
+                                <div class="upload-zone">
+                                    <input asp-for="ImageUpload" type="file" class="form-control-file-custom" accept="image/*" />
+                                    <div class="upload-preview mt-3">
+                                        @if (!string.IsNullOrEmpty(Model?.ImageUrl))
+                                        {
+                                            <img src="@Model.ImageUrl" alt="Current Image" class="img-thumbnail-glass" />
+                                        }
+                                        else
+                                        {
+                                            <div class="no-image-placeholder">Chưa có ảnh</div>
+                                        }
+                                    </div>
+                                </div>
+                                <small class="text-muted d-block mt-2">Định dạng hỗ trợ: JPG, PNG, WebP. Tối đa 5MB.</small>
+                            </div>
+
+                            <div class="form-group form-check mb-4 custom-checkbox">
+                                <input class="form-check-input" asp-for="IsSold" id="soldCheck" />
+                                <label class="form-check-label" for="soldCheck">
+                                    Đánh dấu là đã bán
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-5 opacity-25">
+
+                    <div class="form-actions d-flex justify-content-between align-items-center">
+                        <a asp-action="Index" class="btn-back-glass"><i class="ph ph-arrow-left"></i> Quay lại danh sách</a>
+                        <button type="submit" class="btn-save-gradient">
+                            <i class="ph-bold ph-check"></i> Lưu thay đổi
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

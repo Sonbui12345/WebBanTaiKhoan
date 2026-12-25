@@ -1,0 +1,476 @@
+/* Tier List & Character Details Premium Styles */
+:root {
+    --bg-dark: #0a0e14;
+    --panel-bg: #121820;
+    --border-color: #1e2732;
+    --accent-cyan: #00e5ff;
+    --accent-gold: #ffc107;
+    --accent-red: #ff3d00;
+    --text-primary: #ffffff;
+    --text-secondary: #94a3b8;
+    --rarity-5: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+    --rarity-4: linear-gradient(135deg, #9c27b0 0%, #673ab7 100%);
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+}
+
+/* Character Details Layout (Like Image) */
+.char-details-container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    padding-right: 500px; /* Tăng hẳn lên 500px để cuộn thoải mái */
+    width: max-content; /* Tự động rộng theo nội dung */
+    margin: 0; /* Bỏ margin auto để cuộn từ trái qua */
+    align-items: stretch;
+    overflow-x: visible;
+}
+
+body {
+    overflow-x: auto; /* Cho phép cuộn ngang toàn trang */
+}
+
+/* Enka/Hoyolab Style Sidebar */
+.char-sidebar-premium {
+    width: 450px;
+    flex-shrink: 0; /* KHÔNG cho phép phần này bị bóp nhỏ lại */
+    background: #11151c;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #2a2f3a;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header-tools {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 10;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-tool {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.btn-reset-small {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.portrait-container {
+    height: 700px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(17,21,28,1) 100%);
+}
+
+.full-portrait {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.uid-badge {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #ccc;
+}
+
+.char-info-overlay {
+    padding: 0 30px 30px 30px;
+    margin-top: -80px;
+    position: relative;
+    z-index: 5;
+}
+
+.char-name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+}
+
+.char-name-row h1 {
+    font-size: 32px;
+    margin: 0;
+    font-weight: 800;
+}
+
+.rarity-badge {
+    color: var(--accent-gold);
+    font-size: 20px;
+}
+
+.char-meta-row {
+    display: flex;
+    gap: 20px;
+    color: #94a3b8;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.meta-item i { color: var(--accent-cyan); }
+
+/* Large Lightcone Container (Banner Style) */
+.lightcone-container-premium {
+    height: 250px; /* Tăng thêm chiều cao để rộng xuống dưới */
+    display: flex;
+    flex-direction: column;
+}
+
+.lc-large-wrapper {
+    flex: 1;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid #2a2f3a;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.full-lc-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.lc-placeholder {
+    color: #555;
+    font-size: 14px;
+}
+
+.btn-tool-lc {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.char-search-small {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid #2a2f3a;
+    width: calc(100% - 60px);
+    margin-left: 30px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    color: white;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* Main Content Area */
+.char-main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-self: stretch; /* Giãn theo chiều cao của container chung */
+}
+
+.content-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px;
+    flex: 1; /* Tự động giãn ra để lấp đầy khoảng trống */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Căn giữa nội dung bên trong theo chiều dọc */
+}
+
+.panel-title {
+    text-align: center;
+    color: var(--accent-cyan);
+    font-size: 28px;
+    margin-bottom: 30px;
+    font-weight: 800;
+}
+
+.glow-text {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.8), 
+                 0 0 20px rgba(0, 229, 255, 0.4),
+                 0 0 30px rgba(0, 229, 255, 0.2);
+    color: #fff;
+}
+
+.sub-section-title {
+    color: var(--accent-cyan);
+    font-size: 18px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.team-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.team-category {
+    text-align: center;
+}
+
+.team-category h4 {
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.bis-title { color: var(--accent-gold); }
+.gen-title { color: var(--accent-cyan); }
+.f2p-title { color: #4caf50; }
+
+.char-icons-list {
+    display: flex;
+    gap: 25px; /* Tăng khoảng cách để cân đối với ô to */
+    justify-content: center;
+}
+
+.char-icon-circle, .slot, .slot-main {
+    width: 150px; /* To hơn nữa */
+    height: 220px; /* To hơn nữa */
+    border-radius: 8px;
+    cursor: pointer; /* Ensure clickable */
+    position: relative;
+    z-index: 10;
+    padding: 2px;
+    background: #000;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.char-icon-circle:hover, .slot:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 229, 255, 0.3);
+}
+
+.char-icon-circle img, .slot img, .slot-main img {
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.slot-main {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+}
+
+/* Character Name on Card */
+.char-card-name {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-size: 10px;
+    text-align: center;
+    padding: 2px 0;
+    backdrop-filter: blur(2px);
+}
+
+/* Tier List Grid View */
+.tier-row {
+    display: flex;
+    align-items: stretch;
+    background: var(--panel-bg);
+    margin-bottom: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tier-label {
+    width: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #000;
+}
+
+.tier-chars {
+    flex: 1;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tier-char-card {
+    width: 80px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.tier-char-card img {
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+/* Character Picker Modal */
+.char-picker-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+}
+
+.modal-content-dark {
+    background: var(--panel-bg);
+    border: 2px solid var(--accent-cyan);
+    border-radius: 15px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 80vh;
+    padding: 30px;
+    overflow-y: auto;
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.2);
+}
+
+.close-modal {
+    cursor: pointer;
+    font-size: 30px;
+    color: var(--text-secondary);
+}
+
+.close-modal:hover { color: white; }
+
+.char-grid-picker {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 15px;
+}
+
+.picker-item {
+    text-align: center;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.picker-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.picker-item img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin-bottom: 5px;
+}
+
+.picker-item span {
+    display: block;
+    font-size: 12px;
+}
+
+/* Main Character Search Results */
+.search-results-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0 0 8px 8px;
+    z-index: 100;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.search-result-item:hover {
+    background: rgba(0, 229, 255, 0.1);
+}
+
+/* Lightcone Slots */
+.lc-slot {
+    width: 80px;
+    height: 100px;
+    background: #000;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.lc-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slot { cursor: pointer; }
+.slot img.d-none { display: none; }

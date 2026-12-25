@@ -1,0 +1,87 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="admin-dashboard container mt-5">
+    <h2 class="display-4 text-center mb-4" style="color: #facc15; text-shadow: 0 0 15px rgba(250,204,21,0.7);">
+        <i class="ph-bold ph-shield-check"></i> Admin Dashboard
+    </h2>
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="stat-card p-4 text-center bg-dark rounded-3 shadow">
+                <h5 class="text-light mb-2">Tổng Acc</h5>
+                <p class="display-5 fw-bold text-warning count-number" data-target="@ViewBag.TotalAccounts">0</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card p-4 text-center bg-dark rounded-3 shadow">
+                <h5 class="text-light mb-2">Tổng Người Dùng</h5>
+                <p class="display-5 fw-bold text-warning count-number" data-target="@ViewBag.TotalUsers">0</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card p-4 text-center bg-dark rounded-3 shadow">
+                <h5 class="text-light mb-2">Tổng Đơn Nạp</h5>
+                <p class="display-5 fw-bold text-warning count-number" data-target="@ViewBag.TotalTopups">0</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card p-4 text-center bg-dark rounded-3 shadow">
+                <h5 class="text-light mb-2">Chờ Duyệt</h5>
+                <p class="display-5 fw-bold text-warning count-number" data-target="@ViewBag.PendingTopups">0</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .admin-dashboard .stat-card {
+        background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(20,20,20,0.9));
+        border: 1px solid rgba(255,255,255,0.15);
+        transition: transform 0.3s, box-shadow 0.3s, background 0.6s;
+        position: relative;
+        overflow: hidden;
+    }
+    .admin-dashboard .stat-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle at center, rgba(250,204,21,0.2), transparent 70%);
+        opacity: 0;
+        transition: opacity 0.5s;
+    }
+    .admin-dashboard .stat-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 15px 35px rgba(250,204,21,0.4);
+        background: linear-gradient(135deg, rgba(0,0,0,0.9), rgba(30,30,30,1));
+    }
+    .admin-dashboard .stat-card:hover::before {
+        opacity: 0.6;
+    }
+    .count-number {
+        font-family: 'Inter', sans-serif;
+        font-size: 2.2rem;
+        color: #facc15;
+        text-shadow: 0 0 10px rgba(250,204,21,0.5);
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const counters = document.querySelectorAll('.count-number');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const duration = 1200; // ms
+            const stepTime = Math.abs(Math.floor(duration / target));
+            let current = 0;
+            const timer = setInterval(() => {
+                current += 1;
+                counter.textContent = current;
+                if (current >= target) clearInterval(timer);
+            }, stepTime);
+        });
+    });
+</script>

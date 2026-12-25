@@ -1,0 +1,392 @@
+@model WebBanAcc.Models.GameCharacter
+@{
+    ViewData["Title"] = "Team Builder - " + Model.Name;
+}
+
+<link rel="stylesheet" href="~/css/tierlist.css" />
+
+<!-- Character Picker Modal -->
+<div id="charPickerModal" class="char-picker-modal" style="display:none;">
+    <div class="modal-content-dark">
+        <div class="d-flex justify-content-between mb-3 align-items-center">
+            <h4 class="m-0">Chọn nhân vật</h4>
+            <div class="d-flex gap-2">
+                <label for="folderUpload" class="btn btn-sm btn-outline-info mb-0">
+                    <i class="ph-bold ph-upload-simple"></i> Upload từ máy
+                </label>
+                <input type="file" id="folderUpload" multiple accept="image/*" style="display:none;" onchange="handleFileUpload(this)" />
+                <span class="close-modal" onclick="closePicker()">&times;</span>
+            </div>
+        </div>
+        <input type="text" id="modalSearch" class="char-search mb-3" placeholder="Tìm tên nhân vật..." onkeyup="filterModalChars()" />
+        <div class="char-grid-picker" id="modalCharList">
+            <!-- Will be populated by JS -->
+        </div>
+    </div>
+</div>
+
+<div class="char-details-container" id="capture-area">
+    <!-- Sidebar (Enka/Hoyolab Style) -->
+    <div class="char-sidebar-premium">
+        <div class="sidebar-header-tools">
+            <button class="btn-tool" onclick="document.getElementById('portraitUpload').click()">
+                <i class="ph-bold ph-pencil-simple"></i> Edit portrait
+            </button>
+            <input type="file" id="portraitUpload" accept="image/*" style="display:none;" onchange="handlePortraitUpload(this)" />
+            <button class="btn-reset-small" onclick="location.reload()">Reset</button>
+        </div>
+
+        <div class="portrait-container">
+            <img src="@Model.ImageUrl" id="main-char-img" class="full-portrait" alt="@Model.Name" />
+        </div>
+
+        <div class="lightcone-container-premium p-3">
+            <div class="lc-header-tools mb-2">
+                <button class="btn-tool-lc" onclick="document.getElementById('lcUpload').click()">
+                    <i class="ph-bold ph-pencil-simple"></i> Edit Lightcone
+                </button>
+                <input type="file" id="lcUpload" accept="image/*" style="display:none;" onchange="handleLcUpload(this)" />
+            </div>
+            <div class="lc-large-wrapper" onclick="document.getElementById('lcUpload').click()">
+                <img src="" id="main-lc-img" class="full-lc-img d-none" />
+                <div class="lc-placeholder">Click to upload Lightcone</div>
+            </div>
+        </div>
+        
+        <div class="sidebar-footer-search mt-3">
+            <input type="text" id="mainCharSearch" class="char-search-small" placeholder="Tìm nhân vật khác..." onfocus="showMainCharResults()" onkeyup="filterMainCharResults()" />
+            <div id="mainCharResults" class="search-results-panel" style="display:none;"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="char-main-content">
+        <div class="content-panel">
+            <h2 class="panel-title glow-text">Suggested Teammates</h2>
+            
+            <div class="sub-section-title">
+                <span class="badge bg-info">Amplifiers</span>
+                <span class="badge bg-secondary">Sustain</span>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-category">
+                    <h4 class="bis-title">BiS - Best in Slot</h4>
+                    <div class="char-icons-list">
+                        <div class="char-icon-circle slot" onclick="openPicker(this)" style="border-color: var(--accent-gold);">
+                            <img src="" class="d-none" />
+                            <span class="char-card-name d-none"></span>
+                        </div>
+                        <div class="char-icon-circle slot" onclick="openPicker(this)" style="border-color: var(--accent-gold);">
+                            <img src="" class="d-none" />
+                            <span class="char-card-name d-none"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-category">
+                    <h4 class="gen-title">Generalist</h4>
+                    <div class="char-icons-list">
+                        <div class="char-icon-circle slot" onclick="openPicker(this)" style="border-color: var(--accent-cyan);">
+                            <img src="" class="d-none" />
+                            <span class="char-card-name d-none"></span>
+                        </div>
+                        <div class="char-icon-circle slot" onclick="openPicker(this)" style="border-color: var(--accent-cyan);">
+                            <img src="" class="d-none" />
+                            <span class="char-card-name d-none"></span>
+                        </div>
+                        <div class="char-icon-circle slot" onclick="openPicker(this)" style="border-color: var(--accent-cyan);">
+                            <img src="" class="d-none" />
+                            <span class="char-card-name d-none"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-category">
+                    <h4 class="f2p-title">F2P Options</h4>
+                    <div class="char-icons-list">
+                        <div class="char-icon-circle slot" onclick="openPicker(this)" style="border-color: #4caf50;">
+                            <img src="" class="d-none" />
+                            <span class="char-card-name d-none"></span>
+                        </div>
+                        <div class="char-icon-circle slot" onclick="openPicker(this)" style="border-color: #4caf50;">
+                            <img src="" class="d-none" />
+                            <span class="char-card-name d-none"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-panel">
+            <h2 class="panel-title glow-text">Suggested Teams</h2>
+
+            <div class="d-flex justify-content-center gap-5">
+                <div class="text-center">
+                    <h4 class="bis-title mb-3">BiS Team</h4>
+                    <div class="char-icons-list">
+                        <div class="char-icon-circle slot-main" onclick="openPicker(this)">
+                            <img src="@Model.IconUrl" />
+                            <span class="char-card-name d-none"></span>
+                        </div>
+                        <div class="char-icon-circle slot" onclick="openPicker(this)">
+                            <img src="" class="d-none" />
+                            <span class="char-card-name d-none"></span>
+                        </div>
+                        <div class="char-icon-circle slot" onclick="openPicker(this)">
+                            <img src="" class="d-none" />
+                            <span class="char-card-name d-none"></span>
+                        </div>
+                        <div class="char-icon-circle slot" onclick="openPicker(this)">
+                            <img src="" class="d-none" />
+                            <span class="char-card-name d-none"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="width: 80px;"></div>
+
+                <div class="text-center">
+                    <h4 class="f2p-title mb-3">Second Team</h4>
+                    <div class="char-icons-list">
+                        <div class="char-icon-circle slot-main" onclick="openPicker(this)">
+                            <img src="@Model.IconUrl" />
+                            <span class="char-card-name d-none"></span>
+                        </div>
+                        <div class="char-icon-circle slot" onclick="openPicker(this)">
+                            <img src="" class="d-none" />
+                            <span class="char-card-name d-none"></span>
+                        </div>
+                        <div class="char-icon-circle slot" onclick="openPicker(this)">
+                            <img src="" class="d-none" />
+                            <span class="char-card-name d-none"></span>
+                        </div>
+                        <div class="char-icon-circle slot" onclick="openPicker(this)">
+                            <img src="" class="d-none" />
+                            <span class="char-card-name d-none"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let currentTargetSlot = null;
+        let allCharacters = [];
+
+        let customCharacters = [];
+
+        // Load all characters from API
+        async function loadCharacters() {
+            try {
+                const response = await fetch('/AdminTierList/GetAllCharacters');
+                allCharacters = await response.json();
+                renderModalList();
+            } catch (e) {
+                console.error("Failed to load characters", e);
+            }
+        }
+
+        function renderModalList() {
+            const query = document.getElementById('modalSearch').value.toLowerCase();
+            const combined = [...allCharacters, ...customCharacters];
+            const filtered = combined.filter(c => c.name.toLowerCase().includes(query));
+            
+            const container = document.getElementById('modalCharList');
+            container.innerHTML = filtered.map(c => `
+                <div class="picker-item" onclick="selectChar(${c.id}, ${c.isCustom ? 'true' : 'false'})">
+                    <img src="${c.iconUrl}" />
+                    <span>${c.name}</span>
+                </div>
+            `).join('');
+        }
+
+        function handleFileUpload(input) {
+            const files = Array.from(input.files);
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const newChar = {
+                        id: Date.now() + Math.random(),
+                        name: file.name.split('.')[0], // Use filename as name
+                        iconUrl: e.target.result,
+                        imageUrl: e.target.result,
+                        isCustom: true
+                    };
+                    customCharacters.unshift(newChar);
+                    renderModalList();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function openPicker(slot) {
+            currentTargetSlot = slot;
+            document.getElementById('charPickerModal').style.display = 'flex';
+        }
+
+        function closePicker() {
+            document.getElementById('charPickerModal').style.display = 'none';
+        }
+
+        function handlePortraitUpload(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = document.getElementById('main-char-img');
+                    img.src = e.target.result;
+                    resetImagePosition(img);
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function handleLcUpload(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = document.getElementById('main-lc-img');
+                    img.src = e.target.result;
+                    img.classList.remove('d-none');
+                    document.querySelector('.lc-placeholder').classList.add('d-none');
+                    resetImagePosition(img);
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function resetImagePosition(img) {
+            img.style.objectPosition = 'center center';
+            img.dataset.posX = 50;
+            img.dataset.posY = 50;
+        }
+
+        // Global Drag to Reposition Logic
+        function makeDraggable(img) {
+            if (!img || img.dataset.draggableInitialized) return;
+            img.dataset.draggableInitialized = "true";
+
+            let isDragging = false;
+            let startX, startY;
+            let startPosX, startPosY;
+
+            img.style.cursor = 'grab';
+            img.style.userSelect = 'none';
+            img.setAttribute('draggable', 'false');
+
+            img.addEventListener('mousedown', (e) => {
+                e.stopPropagation(); // Ngăn không cho mở bảng chọn khi đang muốn kéo
+                isDragging = true;
+                img.style.cursor = 'grabbing';
+                startX = e.clientX;
+                startY = e.clientY;
+                startPosX = parseFloat(img.dataset.posX || 50);
+                startPosY = parseFloat(img.dataset.posY || 50);
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                
+                const deltaX = (e.clientX - startX) / 5;
+                const deltaY = (e.clientY - startY) / 5;
+                
+                let newPosX = startPosX - deltaX;
+                let newPosY = startPosY - deltaY;
+                
+                newPosX = Math.max(0, Math.min(100, newPosX));
+                newPosY = Math.max(0, Math.min(100, newPosY));
+                
+                img.style.objectPosition = `${newPosX}% ${newPosY}%`;
+                img.dataset.posX = newPosX;
+                img.dataset.posY = newPosY;
+            });
+
+            window.addEventListener('mouseup', () => {
+                isDragging = false;
+                img.style.cursor = 'grab';
+            });
+        }
+
+        // Initialize everything on load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadCharacters();
+            // Bật tính năng kéo cho tất cả ảnh hiện có
+            document.querySelectorAll('.char-icon-circle img, .full-portrait, .full-lc-img').forEach(img => {
+                makeDraggable(img);
+            });
+        });
+
+        function selectChar(id, isCustom) {
+            const list = isCustom ? customCharacters : allCharacters;
+            const char = list.find(c => c.id == id);
+            if (char && currentTargetSlot) {
+                const img = currentTargetSlot.querySelector('img');
+                if (img) {
+                    img.src = char.iconUrl;
+                    img.classList.remove('d-none');
+                    resetImagePosition(img);
+                    makeDraggable(img); // Kích hoạt kéo cho ô mới nhét ảnh
+                }
+                
+                const nameSpan = currentTargetSlot.querySelector('.char-card-name');
+                if (nameSpan) {
+                    nameSpan.innerText = "";
+                    nameSpan.classList.add('d-none'); // Luôn ẩn tên đi cho sạch ảnh
+                }
+
+                const lcName = currentTargetSlot.querySelector('.lc-name');
+                if (lcName) {
+                    lcName.innerText = "S1 - " + char.name;
+                }
+            }
+            closePicker();
+        }
+
+        function filterModalChars() {
+            renderModalList();
+        }
+
+        // Handle Main Character Switching
+        function showMainCharResults() {
+            const results = document.getElementById('mainCharResults');
+            results.style.display = 'block';
+            filterMainCharResults();
+        }
+
+        function filterMainCharResults() {
+            const query = document.getElementById('mainCharSearch').value.toLowerCase();
+            const filtered = allCharacters.filter(c => c.name.toLowerCase().includes(query));
+            const results = document.getElementById('mainCharResults');
+            results.innerHTML = filtered.map(c => `
+                <div class="search-result-item" onclick="switchMainChar(${c.id})">
+                    <img src="${c.iconUrl}" width="30" />
+                    <span>${c.name}</span>
+                </div>
+            `).join('');
+        }
+
+        function switchMainChar(id) {
+            const char = allCharacters.find(c => c.id === id);
+            if (char) {
+                document.getElementById('main-char-img').src = char.imageUrl;
+                document.querySelectorAll('.target-char-name').forEach(el => el.innerText = char.name);
+                document.querySelectorAll('.slot-main img').forEach(img => img.src = char.iconUrl);
+                document.querySelectorAll('.slot-main .char-card-name').forEach(el => el.innerText = char.name);
+            }
+            document.getElementById('mainCharResults').style.display = 'none';
+            document.getElementById('mainCharSearch').value = '';
+        }
+
+        // Close search results when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.position-relative')) {
+                document.getElementById('mainCharResults').style.display = 'none';
+            }
+        });
+
+        loadCharacters();
+    </script>
+}

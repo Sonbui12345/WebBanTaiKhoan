@@ -1,0 +1,44 @@
+@model WebBanAcc.Models.GameCharacter
+@{
+    ViewData["Title"] = "Thêm nhân vật";
+}
+
+<div class="container mt-4">
+    <h2>Thêm nhân vật mới</h2>
+    <form asp-action="AddCharacter" method="post" class="card bg-dark text-white p-4">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label>Tên nhân vật</label>
+                <input type="text" asp-for="Name" class="form-control" required />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Tier</label>
+                <select asp-for="TierId" class="form-control" asp-items="@(new SelectList(ViewBag.Tiers, "Id", "Name"))"></select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Rarity (Stars)</label>
+                <select asp-for="Rarity" class="form-control">
+                    <option value="5">5★</option>
+                    <option value="4">4★</option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Nguyên tố</label>
+                <input type="text" asp-for="Element" class="form-control" placeholder="VD: Physical" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Vận mệnh (Path)</label>
+                <input type="text" asp-for="Path" class="form-control" placeholder="VD: Hunt" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>URL Ảnh chính (Lớn)</label>
+                <input type="text" asp-for="ImageUrl" class="form-control" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>URL Icon (Nhỏ)</label>
+                <input type="text" asp-for="IconUrl" class="form-control" />
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Lưu nhân vật</button>
+    </form>
+</div>

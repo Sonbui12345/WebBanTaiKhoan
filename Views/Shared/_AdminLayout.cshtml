@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Adminly</title>
+    <!-- Import Google Fonts for Icons and Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Import Phosphor Icons or similar light icons -->
+    <script src="https://unpkg.com/@@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="~/css/admin-glass.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar glass-panel">
+        <div class="sidebar-content">
+            <a href="/Admin" class="logo">
+                <div class="logo-dots">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                HonkaiShopS Admin
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="/Admin" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Admin" ? "active" : "")"><i class="ph ph-squares-four"></i> Dashboard</a></li>
+                <li><a href="/AdminUsers" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "AdminUsers" ? "active" : "")"><i class="ph ph-users"></i> Users</a></li>
+                <li><a href="/Accounts" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Accounts" ? "active" : "")"><i class="ph ph-box-box"></i> Products (Accs)</a></li>
+                <li><a href="#"><i class="ph ph-chart-bar"></i> Analytics</a></li>
+                <li><a href="#"><i class="ph ph-file-text"></i> Reports</a></li>
+                <li><a href="#"><i class="ph ph-gear"></i> Settings</a></li>
+            </ul>
+            
+            <div class="logout-container">
+                <a href="/" class="btn-gradient">Logout</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="search-container">
+                <i class="ph ph-magnifying-glass search-icon"></i>
+                <input type="text" class="search-bar" placeholder="Search...">
+            </div>
+            
+            <div class="header-actions">
+                <div class="icon-btn"><i class="ph ph-bell"></i></div>
+                <div class="icon-btn"><i class="ph ph-chat-circle"></i></div>
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=random" alt="Profile" class="profile-pic">
+            </div>
+        </header>
+
+        <!-- Dynamic Body -->
+        @RenderBody()
+
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

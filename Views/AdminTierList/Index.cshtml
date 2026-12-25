@@ -1,0 +1,44 @@
+@model IEnumerable<WebBanAcc.Models.GameCharacter>
+@{
+    ViewData["Title"] = "Quản lý Tier List";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Quản lý Tier List & Nhân vật</h2>
+        <div>
+            <a asp-action="ManageTiers" class="btn btn-secondary">Quản lý Tiers</a>
+            <a asp-action="AddCharacter" class="btn btn-primary">Thêm nhân vật</a>
+        </div>
+    </div>
+
+    <table class="table table-dark table-hover">
+        <thead>
+            <tr>
+                <th>Icon</th>
+                <th>Tên</th>
+                <th>Tier</th>
+                <th>Rarity</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><img src="@item.IconUrl" width="40" height="40" style="border-radius: 50%;" /></td>
+                    <td>@item.Name</td>
+                    <td><span class="badge" style="background-color: @item.Tier?.Color">@item.Tier?.Name</span></td>
+                    <td>@item.Rarity ★</td>
+                    <td>
+                        <form asp-action="DeleteCharacter" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Xóa nhân vật này?')">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

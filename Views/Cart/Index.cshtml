@@ -1,0 +1,83 @@
+@model IEnumerable<WebBanAcc.Models.AccountProduct>
+@{
+    ViewData["Title"] = "Giỏ hàng của bạn";
+}
+
+<div class="cart-page py-5">
+    <div class="container">
+        <h1 class="service-section-title mb-5">GIỎ HÀNG CỦA BẠN</h1>
+
+        @if (!Model.Any())
+        {
+            <div class="empty-cart-container text-center py-5">
+                <i class="ph-fill ph-shopping-cart" style="font-size: 5rem; color: rgba(255,255,255,0.4);"></i>
+                <h3 class="text-white mt-4" style="font-size: 2.5rem; font-weight: 900; text-shadow: 0 0 20px rgba(255,255,255,0.3);">Giỏ hàng trống trơn!</h3>
+                <p class="text-white mt-2 fw-bold" style="font-size: 1.1rem; opacity: 0.9;">Hãy chọn cho mình những tài khoản ưng ý nhất nhé.</p>
+                <a href="/" class="btn btn-primary mt-3 px-5 py-3 rounded-pill fw-bold">QUAY LẠI MUA SẮM</a>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="cart-list">
+                        @foreach (var item in Model)
+                        {
+                            <div class="cart-item-glass mb-4 p-4 d-flex align-items-center">
+                                <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://res.cloudinary.com/dtft2lttz/image/upload/v1777988291/Genshin_Impact_img2ym.webp" : item.ImageUrl)" class="cart-item-img rounded" alt="@item.Title" />
+                                <div class="cart-item-info flex-grow-1 ms-4">
+                                    <h4 class="text-white fw-bold mb-1">@item.Title</h4>
+                                    <span class="badge bg-primary mb-2">@item.Category?.Name</span>
+                                    <div class="price-tag text-warning fw-bold fs-4">@item.Price.ToString("N0") VNĐ</div>
+                                </div>
+                                <div class="cart-item-actions">
+                                    <form asp-action="RemoveFromCart" method="post">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="btn btn-outline-danger border-0">
+                                            <i class="ph-bold ph-trash fs-3"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="cart-summary-glass p-4 sticky-top" style="top: 100px;">
+                        <h4 class="text-white fw-bold mb-4">Tổng cộng</h4>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-white-50">Số lượng tài khoản:</span>
+                            <span class="text-white fw-bold">@Model.Count()</span>
+                        </div>
+                        <hr class="border-white-50">
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="text-white fs-5">Thành tiền:</span>
+                            <span class="text-warning fw-bold fs-4">@Model.Sum(m => m.Price).ToString("N0") VNĐ</span>
+                        </div>
+                        <a href="#" class="btn btn-buy-now w-100 py-3 fs-5 mb-3">THANH TOÁN NGAY</a>
+                        <a href="/" class="btn btn-outline-light w-100 py-2">MUA THÊM</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .cart-page {
+        min-height: 80vh;
+    }
+    .cart-item-glass, .cart-summary-glass {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+    .cart-item-img {
+        width: 120px;
+        height: 80px;
+        object-fit: cover;
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+</style>
