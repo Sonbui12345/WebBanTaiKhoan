@@ -29,3 +29,11 @@ Website bán tài khoản game & dịch vụ nạp game xây dựng bằng **ASP
    dotnet run --urls "http://localhost:5212"
    ```
    *(Ứng dụng tự động chạy `context.Database.Migrate()` khi khởi động).*
+## Giao diện hệ thống
+<img width="320" height="145" alt="download" src="https://github.com/user-attachments/assets/1af474e2-419d-4f0f-97b7-78447e21410b" />
+<img width="320" height="143" alt="download" src="https://github.com/user-attachments/assets/55ed6147-3ad6-4039-b46c-6b75fe4cc0f5" />
+<img width="320" height="144" alt="download" src="https://github.com/user-attachments/assets/d4d9ac0d-125f-4dff-bc96-fa51c452bc95" />
+<img width="320" height="144" alt="download" src="https://github.com/user-attachments/assets/52710849-eb6f-4e9b-b1d3-2b524ab8a595" />
+<img width="320" height="145" alt="download" src="https://github.com/user-attachments/assets/40d9983d-fe13-4fa6-b42e-bc4f81cea709" />
+
+   
